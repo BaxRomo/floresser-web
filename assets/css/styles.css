@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Floresser · Página «Próximamente»
+   Colores, tipografía y espaciado según los lineamientos de marca de Floresser
+   Puntos de quiebre (mobile-first):
+     Móvil      < 640 px
+     Tableta    640 – 1023 px
+     Escritorio ≥ 1024 px
+   ========================================================================== */
+
+/* 1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --verde-900: #26535b;
+  --verde-950: #1b3f45;
+  --verde-link: #2f6d73;
+  --lila-700: #76548a;
+  --lila-100: #f1e9f3;
+  --arena-300: #ceb196;
+  --arena-100: #f3ebe1;
+  --ocre-500: #c59e4d;
+  --surface-page: #fcfaf7;
+  --ink: #1c2e31;
+  --ink-muted: #4d5f62;
+  --on-verde: #ffffff;
+  --on-verde-muted: #d6e3e3;
+  --focus: var(--lila-700);
+
+  --font-serif: Newsreader, Georgia, "Times New Roman", serif;
+  --font-sans: Lexend, "Segoe UI", system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --gutter: 16px;          /* margen lateral: space-4 en móvil */
+  --section-y: 64px;       /* separación entre secciones: space-16 */
+  --content-max: 1200px;
+}
+
+/* 2. Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 28px;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--verde-link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* 3. Encabezado
+   El logo no lleva enlace: es una página única.
+   -------------------------------------------------------------------------- */
+.site-header { padding-top: 24px; }
+.site-header__logo { width: 168px; }
+
+/* 4. Hero
+   -------------------------------------------------------------------------- */
+.hero { flex: 1; display: flex; align-items: center; padding: 40px 0 var(--section-y); }
+
+.hero__grid { display: grid; gap: 40px; align-items: center; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--verde-900);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ocre-500);
+}
+
+.hero__title {
+  margin: 0 0 24px;
+  color: var(--verde-900);
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 46px;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.hero__lead { margin: 0 0 16px; max-width: 34em; font-size: 19px; line-height: 31px; }
+.hero__text { margin: 0 0 32px; max-width: 38em; color: var(--ink-muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--verde-900);
+  color: var(--on-verde);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition: background-color 200ms ease-out, transform 200ms ease-out;
+}
+.btn:hover { background: var(--verde-950); }
+.btn:active { transform: translateY(1px); }
+.btn svg { flex: none; width: 22px; height: 22px; }
+
+/* Bloque de marca con «forma de hoja» (una sola por pantalla) */
+.leaf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  border-radius: var(--radius-lg) var(--radius-sm);
+  background: var(--lila-100);
+  text-align: center;
+}
+.leaf__symbol { width: 150px; }
+.leaf__slogan {
+  margin: 24px 0 0;
+  color: var(--verde-900);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 32px;
+  text-wrap: balance;
+}
+
+/* 5. Sedes
+   -------------------------------------------------------------------------- */
+.locations { padding: var(--section-y) 0; background: var(--arena-100); }
+
+.section-title {
+  margin: 0 0 8px;
+  color: var(--verde-900);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.locations__intro { margin: 0 0 32px; color: var(--ink-muted); }
+
+.locations__list { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.location { padding-top: 16px; border-top: 1px solid var(--arena-300); }
+.location__name { margin: 0 0 4px; font-size: 19px; font-weight: 500; line-height: 26px; }
+.location__address { margin: 0 0 4px; color: var(--ink-muted); font-size: 15px; font-style: normal; line-height: 24px; }
+.location__map { display: inline-flex; align-items: center; min-height: 48px; font-size: 15px; font-weight: 400; }
+
+/* 6. Pie de página
+   -------------------------------------------------------------------------- */
+.site-footer { padding: 40px 0; background: var(--verde-950); color: var(--on-verde); font-size: 15px; line-height: 24px; }
+.site-footer__grid { display: grid; gap: 24px; }
+.site-footer p { margin: 0; color: var(--on-verde-muted); }
+.site-footer a { color: var(--on-verde); }
+.site-footer__notice { max-width: 46em; }
+.site-footer__brand { display: grid; gap: 16px; justify-items: start; }
+
+.social { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-pill);
+  color: var(--on-verde);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+.social a:hover { background: var(--verde-900); border-color: var(--on-verde); }
+.social svg { width: 20px; height: 20px; }
+
+/* Estrella de Doctoralia: recortada del logotipo oficial (blanca, igual que
+   los demás íconos del pie). 16 px para que no se vea más pesada.
+   Va como <img> y no como máscara CSS: Chrome bloquea las máscaras al abrir
+   la página desde la computadora (file://). */
+.social__doctoralia { width: 16px; height: 16px; }
+
+/* 7. Tableta (640 – 1023 px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  :root { --gutter: 32px; --section-y: 80px; }
+
+  .site-header { padding-top: 32px; }
+  .site-header__logo { width: 240px; }
+
+  .hero { padding-top: 56px; }
+  .hero__grid { grid-template-columns: 1.25fr 0.75fr; gap: 40px; }
+  .leaf { padding: 48px 24px; }
+  .leaf__symbol { width: 140px; }
+  .leaf__slogan { font-size: 20px; line-height: 30px; }
+
+  .section-title { font-size: 32px; line-height: 38px; }
+  .locations__list { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+/* 8. Escritorio (≥ 1024 px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  :root { --gutter: 48px; --section-y: 96px; }
+
+  .site-header { padding-top: 48px; }
+  .site-header__logo { width: 280px; }
+
+  .hero { padding-top: 64px; }
+  .hero__grid { grid-template-columns: 1.15fr 0.85fr; gap: 80px; }
+  .hero__title { font-size: 56px; line-height: 60px; letter-spacing: -0.02em; }
+
+  .leaf { padding: 64px 48px; }
+  .leaf__symbol { width: 220px; }
+  .leaf__slogan { margin-top: 32px; font-size: 22px; line-height: 32px; }
+
+  .locations__list { grid-template-columns: repeat(4, 1fr); }
+
+  .site-footer__grid { grid-template-columns: 1fr auto; align-items: start; gap: 48px; }
+  .site-footer__brand { justify-items: end; text-align: right; }
+}
+
+/* 9. Movimiento: un único fundido al cargar
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__grid { animation: fade-in 600ms ease-out both; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}

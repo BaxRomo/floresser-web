@@ -1,0 +1,18 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Paquetes y respaldos
+*.zip
+*.bak
+*.tmp
+
+# Datos sensibles (por si algún día se agregan)
+.env
+.env.*

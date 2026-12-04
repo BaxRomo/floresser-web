@@ -1,0 +1,6 @@
+# Floresser – Centro de Bienestar Integral
+User-agent: *
+Allow: /
+
+# Pendiente al tener el dominio:
+# Sitemap: https://DOMINIO/sitemap.xml
